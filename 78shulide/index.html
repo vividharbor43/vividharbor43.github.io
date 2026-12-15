@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>78竖立的一百张照片_竖幅照片展_照片墙陈列方案</title>
+<meta name="description" content="78竖立的一百张照片：一次竖幅照片的集中呈现，包含照片墙陈列方案、拍摄与输出建议、观展动线与真实作品点评，适合展览、门店与家居空间参考。">
+<meta name="keywords" content="78竖立的一百张照片,竖幅照片,照片墙,照片展览,竖立陈列">
+<link rel="canonical" href="https://www.example.com/78-pai/">
+<meta property="og:title" content="78竖立的一百张照片_竖幅照片展_照片墙陈列方案">
+<meta property="og:description" content="78竖立的一百张照片：一百张竖幅照片的集中呈现，关于陈列、输出、观展动线与作品点评的完整记录。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#1b2230;
+  --ink-soft:#4a5468;
+  --paper:#f5f7fb;
+  --card:#ffffff;
+  --brand:#2f5fd0;
+  --brand-deep:#1e3f96;
+  --accent:#e07a3f;
+  --line:#dbe2ee;
+  --good:#2e8b6b;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(27,34,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:clamp(15px,.62rem + .55vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:#cfe0ff;color:var(--ink)}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.05rem;letter-spacing:.02em;
+  color:var(--ink);white-space:nowrap;
+  display:flex;align-items:center;gap:.55rem;
+}
+.logo-mark{
+  width:26px;height:32px;border-radius:4px;
+  background:linear-gradient(160deg,var(--brand),var(--brand-deep));
+  position:relative;flex:0 0 auto;
+}
+.logo-mark::after{
+  content:"";position:absolute;inset:5px;border:1.5px solid rgba(255,255,255,.75);border-radius:2px;
+}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.15rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.92rem;font-weight:600;
+}
+.nav a:hover{background:#eef3ff;color:var(--brand-deep);text-decoration:none}
+.nav a.is-active{background:var(--brand);color:#fff}
+.nav-toggle{
+  margin-left:auto;display:none;
+  width:44px;height:40px;border:1px solid var(--line);background:#fff;
+  border-radius:10px;cursor:pointer;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1200px 500px at 12% -10%,#dbe6ff 0%,transparent 60%),
+    radial-gradient(900px 460px at 95% 0%,#ffe6d2 0%,transparent 55%),
+    linear-gradient(180deg,#ffffff,var(--paper));
+  padding:clamp(2.2rem,5vw,4rem) 0 clamp(1.6rem,4vw,3rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand-deep);background:#e6eefc;border-radius:999px;padding:.28rem .8rem;
+}
+h1{
+  font-size:clamp(1.75rem,1rem + 2.6vw,2.9rem);
+  line-height:1.25;margin:.7rem 0 .6rem;letter-spacing:-.01em;
+}
+h1 em{color:var(--brand);font-style:normal}
+.hero-lead{color:var(--ink-soft);font-size:1.02rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.65rem 1.15rem;border-radius:999px;font-weight:700;font-size:.93rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,95,208,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,95,208,.32);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);text-decoration:none}
+.hero-stats{display:flex;gap:clamp(.8rem,2vw,1.6rem);margin-top:1.6rem;flex-wrap:wrap}
+.stat{min-width:96px}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--ink-soft)}
+.hero-photo{
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;position:relative;
+}
+.hero-photo figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:.9rem 1rem;font-size:.82rem;color:#fff;
+  background:linear-gradient(180deg,transparent,rgba(15,20,32,.82));
+}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.section-head{max-width:60ch;margin-bottom:1.6rem}
+.section-head .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+h2{font-size:clamp(1.35rem,.9rem + 1.5vw,2rem);margin:.3rem 0 .5rem;line-height:1.35}
+h3{font-size:clamp(1.05rem,.85rem + .6vw,1.2rem);margin:0 0 .5rem}
+.section-head p{color:var(--ink-soft);margin:0}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d3f5}
+.card p{color:var(--ink-soft);margin:.2rem 0 0;font-size:.95rem}
+.card .ico{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:#eef3ff;color:var(--brand-deep);font-weight:800;margin-bottom:.7rem;
+}
+
+/* work gallery */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.2rem}
+.search-box{position:relative;flex:1 1 240px;min-width:220px}
+.search-box input{
+  width:100%;padding:.6rem .9rem .6rem 2.3rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-family:inherit;font-size:.92rem;color:var(--ink);
+}
+.search-box::before{
+  content:"🔍";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.6;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.4rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:all .16s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.work{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;
+}
+.work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.work .thumb{position:relative;background:#e9eefb;aspect-ratio:3/4;overflow:hidden}
+.work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.work:hover .thumb img{transform:scale(1.06)}
+.work .badge{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(255,255,255,.93);
+  color:var(--brand-deep);font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;
+}
+.work .body{padding:.85rem .9rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.work h3{font-size:.98rem;margin:0;line-height:1.45}
+.work .meta{font-size:.8rem;color:var(--ink-soft)}
+.work .desc{font-size:.86rem;color:var(--ink-soft);margin:0}
+.work .actions{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.28rem .68rem;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .16s ease;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.mini-btn.is-liked{background:#fff0f4;border-color:#f4a3bd;color:#c33a63}
+.mini-btn.is-saved{background:#eaf6f1;border-color:#8fd0b8;color:var(--good)}
+.empty{padding:2rem;text-align:center;color:var(--ink-soft);border:1px dashed var(--line);border-radius:var(--radius);grid-column:1/-1;background:#fff}
+
+/* steps timeline */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;
+  position:relative;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.step:hover{border-color:#c3d3f5;box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.6rem;font-weight:800;color:#c9d8f7;display:block;line-height:1;margin-bottom:.5rem;
+}
+.step p{font-size:.92rem;color:var(--ink-soft);margin:.2rem 0 0}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+.split-media{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.split ul{margin:.8rem 0 0;padding-left:1.1rem;color:var(--ink-soft)}
+.split li{margin-bottom:.35rem}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.faq details[open]{border-color:#c3d3f5;box-shadow:var(--shadow)}
+.faq summary{
+  cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:800}
+.faq details[open] summary::after{content:"－"}
+.faq p{color:var(--ink-soft);margin:.6rem 0 0;font-size:.94rem}
+
+/* numbers band */
+.band{
+  background:linear-gradient(135deg,var(--brand-deep),#2b4fa8 55%,#3a5fc4);
+  color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;
+}
+.band .b-item b{display:block;font-size:clamp(1.5rem,1rem + 1.6vw,2.1rem);line-height:1.15}
+.band .b-item span{font-size:.86rem;opacity:.88}
+
+/* comment / toast etc */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.news article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;
+  display:flex;flex-direction:column;gap:.4rem;transition:transform .2s ease,box-shadow .2s ease;
+}
+.news article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.news time{font-size:.8rem;color:var(--accent);font-weight:700}
+.news p{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+footer{background:#141a26;color:#c8d0e0;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1.6rem}
+footer h4{color:#fff;margin:0 0 .6rem;font-size:1rem}
+footer a{color:#a9b7d3}
+footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.35rem;font-size:.9rem}
+.footer-bottom{
+  border-top:1px solid #2a3346;margin-top:1.6rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#8d9ab3;
+}
+
+.toast{
+  position:fixed;left:50%;bottom:5.2rem;transform:translate(-50%,20px);
+  background:#1b2230;color:#fff;padding:.6rem 1.1rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  display:grid;place-items:center;box-shadow:0 10px 24px rgba(47,95,208,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:60;
+}
+.to-top.is-show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .band{grid-template-columns:repeat(2,1fr)}
+  .news{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem .9rem 1rem;flex-direction:column;align-items:stretch;gap:.2rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.is-open{display:flex}
+  .nav a{padding:.6rem .8rem}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.grid-3,.split,.timeline,.news{grid-template-columns:1fr}
+  .band{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding-top:1.6rem}
+}
+@media (max-width:480px){
+  .gallery{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr}
+  .work .thumb{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"78竖立的一百张照片",
+  "url":"https://www.example.com/78-pai/",
+  "description":"78竖立的一百张照片：一百张竖幅照片的集中呈现，包含陈列方案、输出建议、观展动线与作品点评。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"78竖立的一百张照片","url":"https://www.example.com/78-pai/"}
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="78竖立的一百张照片 首页">
+      <span class="logo-mark" aria-hidden="true"></span>
+      78竖立的一百张照片
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开或收起导航" aria-expanded="false" aria-controls="mainNav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#about">项目缘起</a>
+      <a href="#works">作品索引</a>
+      <a href="#display">陈列方案</a>
+      <a href="#craft">拍摄与输出</a>
+      <a href="#news">现场动态</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系与投稿</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">竖幅照片 · 集中呈现</span>
+        <h1>78竖立的一百张<em>照片</em>，一次关于竖立与凝视的集中呈现</h1>
+        <p class="hero-lead">把一百张竖幅照片一张张立起来，不是为了堆满墙面，而是让每一张照片都获得独立的呼吸空间。78竖立的一百张照片记录了从选片、输出、装裱到陈列的完整过程，也为空间主理人提供可直接落地的照片墙参考。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览作品索引</a>
+          <a class="btn btn-ghost" href="#display">查看陈列方案</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>100</b><span>张竖幅照片</span></div>
+          <div class="stat"><b>78</b><span>处竖立陈列点位</span></div>
+          <div class="stat"><b>6</b><span>组观展动线</span></div>
+          <div class="stat"><b>12</b><span>个主题单元</span></div>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://picsum.photos/seed/vertical78/900/1150" alt="78竖立的一百张照片展厅现场，一百张竖幅照片沿墙林立" width="900" height="1150" loading="eager">
+        <figcaption>现场记录：一百张竖幅照片以三档高度错落竖立，观众沿动线逐一阅读。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">项目缘起</span>
+        <h2>为什么要让照片竖立起来</h2>
+        <p>横幅照片适合叙事铺陈，竖幅照片更适合留存一种笔直的注视。78竖立的一百张照片，从一个很小的念头开始：把竖立这个动作，当作照片的第二次创作。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>竖立是一种态度</h3>
+          <p>竖立的一百张照片不追求整齐划一，而强调每一张照片的独立边界。相比密闭相框，竖立陈列让照片与空间之间保留一道薄薄的缝隙，这道缝就是观看的余地。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>一百张是限制也是自由</h3>
+          <p>固定数量让选片变成一次严格的取舍训练。当第101张出现时，必须先拿掉一张，78竖立的一百张照片因此始终处在流动状态，而不是一次封存的档案。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>78个点位来自真实空间</h3>
+          <p>78竖立的一百张照片的编号不是随机数，它对应着合作空间里78处可用的竖立位置，从沿墙台面到独立展台，再到窗边的窄条木板，每一处都测量过高度与视线。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>为近距离观看而设计</h3>
+          <p>竖幅照片的最佳观看距离约为画幅对角线的1.2倍。78竖立的一百张照片把悬挂中心线定在离地1.42米，使站立与坐姿都能舒服地阅读画面细节。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>颜色克制，主体突出</h3>
+          <p>整场陈列使用低反光的亚麻白与深浅木色作底，照片本身的颜色成为唯一的高饱和度来源。78竖立的一百张照片相信，背景越安静，照片越会说话。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>可拆解的模块结构</h3>
+          <p>所有立柱做成可拆卸结构，48小时内可以完成一次完整布展或撤展。78竖立的一百张照片因此既能进入正式展厅，也能落在书店、咖啡馆与住宅的过道尽头。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">作品索引</span>
+        <h2>一百张竖幅照片中的代表单元</h2>
+        <p>以下为78竖立的一百张照片中的部分单元摘录，可按主题标签筛选，也可直接搜索单元名称或说明文字。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索单元名称、地点或说明" aria-label="搜索作品索引">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="主题标签筛选">
+          <button class="chip is-active" data-tag="all">全部</button>
+          <button class="chip" data-tag="城市">城市</button>
+          <button class="chip" data-tag="日常">日常</button>
+          <button class="chip" data-tag="人物">人物</button>
+          <button class="chip" data-tag="自然">自然</button>
+          <button class="chip" data-tag="夜景">夜景</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote">当前展示 8 个单元，共收录于一百张竖幅照片之中。</p>
+
+      <div class="gallery" id="gallery">
+        <article class="work" data-tag="城市" data-key="七十二号窗台 城市 早上七点 老城">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-1/600/800" alt="78竖立的一百张照片单元：老城楼角的窗台与清晨光线" width="600" height="800" loading="lazy">
+            <span class="badge">城市</span>
+          </div>
+          <div class="body">
+            <h3>七十二号窗台</h3>
+            <div class="meta">老城 · 清晨七点 · 竖幅</div>
+            <p class="desc">窗台边沿的一条光，把整面墙切成两半，照片竖立后高度正好与人眼齐平。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="136">♥ <span>136</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tag="日常" data-key="第三根立柱 日常 咖啡 桌面">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-2/600/800" alt="78竖立的一百张照片单元：咖啡桌上的水杯与手写便签" width="600" height="800" loading="lazy">
+            <span class="badge">日常</span>
+          </div>
+          <div class="body">
+            <h3>第三根立柱</h3>
+            <div class="meta">桌面 · 咖啡时间 · 竖幅</div>
+            <p class="desc">一张被反复挪动的便签固定在杯底，这是日常单元里最常被观众驻足的一张。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="92">♥ <span>92</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tag="人物" data-key="背影档案 人物 背影 通勤">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-3/600/800" alt="78竖立的一百张照片单元：地铁口通勤人群的竖幅背影" width="600" height="800" loading="lazy">
+            <span class="badge">人物</span>
+          </div>
+          <div class="body">
+            <h3>背影档案</h3>
+            <div class="meta">地铁口 · 通勤时段 · 竖幅</div>
+            <p class="desc">连续三周在同一位置记录背影，竖立的复数排列让时间有了可比较的长度。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="214">♥ <span>214</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tag="自然" data-key="芦苇四十七 自然 河边 午后">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-4/600/800" alt="78竖立的一百张照片单元：河岸芦苇在午后光线中的竖幅画面" width="600" height="800" loading="lazy">
+            <span class="badge">自然</span>
+          </div>
+          <div class="body">
+            <h3>芦苇四十七</h3>
+            <div class="meta">河岸 · 午后 · 竖幅</div>
+            <p class="desc">一根芦苇的完整高度被保留下来，这正是选择竖立陈列的理由：纸面放得下它的全貌。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="168">♥ <span>168</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tag="夜景" data-key="二十四盏灯 夜景 街巷 雨夜">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-5/600/800" alt="78竖立的一百张照片单元：雨夜街巷中排列的二十四盏灯" width="600" height="800" loading="lazy">
+            <span class="badge">夜景</span>
+          </div>
+          <div class="body">
+            <h3>二十四盏灯</h3>
+            <div class="meta">街巷 · 雨夜 · 竖幅</div>
+            <p class="desc">雨水把灯光拉长成竖直的线，与照片自身的竖幅比例形成一次呼应。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="187">♥ <span>187</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tag="城市" data-key="灰色楼梯间 城市 楼道 阴影">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-6/600/800" alt="78竖立的一百张照片单元：老建筑楼梯间的灰色墙面与阴影" width="600" height="800" loading="lazy">
+            <span class="badge">城市</span>
+          </div>
+          <div class="body">
+            <h3>灰色楼梯间</h3>
+            <div class="meta">楼道 · 上午 · 竖幅</div>
+            <p class="desc">没有人物的一张照片，却被安排在动线转角，观众转弯时视线正好落在阴影里。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="75">♥ <span>75</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tag="日常" data-key="晾衣绳 日常 阳台 风">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-7/600/800" alt="78竖立的一百张照片单元：阳台晾衣绳上的布料与风" width="600" height="800" loading="lazy">
+            <span class="badge">日常</span>
+          </div>
+          <div class="body">
+            <h3>晾衣绳</h3>
+            <div class="meta">阳台 · 有风 · 竖幅</div>
+            <p class="desc">布料被风顶起的瞬间只有一次，所以这一张在百张序列里只出现一次。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="121">♥ <span>121</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-tag="人物" data-key="手与秤 人物 市集 清晨">
+          <div class="thumb">
+            <img src="https://picsum.photos/seed/v78-8/600/800" alt="78竖立的一百张照片单元：市集摊主的手与老式秤" width="600" height="800" loading="lazy">
+            <span class="badge">人物</span>
+          </div>
+          <div class="body">
+            <h3>手与秤</h3>
+            <div class="meta">市集 · 清晨 · 竖幅</div>
+            <p class="desc">只拍手，不拍脸。竖立排列后，一百张照片中反复出现的手形成了一条安静的线索。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-count="203">♥ <span>203</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="display">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">陈列方案</span>
+        <h2>竖立陈列的四步落地法</h2>
+        <p>78竖立的一百张照片把复杂的布展拆成四步：定高度、排节奏、控光线、留动线。任何一间十八平米以上的空间都可以照此执行。</p>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <h3>定高度</h3>
+          <p>照片的悬挂中心线统一落在离地1.42米，与多数成人的视线平齐。若空间需要坐姿观看，可整体下调至1.18米。</p>
+        </div>
+        <div class="step">
+          <h3>排节奏</h3>
+          <p>一百张照片按三档高度错落，每档间距不超过12厘米。竖立陈列的目的，是让整面墙有呼吸的节拍，而不是机械排列。</p>
+        </div>
+        <div class="step">
+          <h3>控光线</h3>
+          <p>采用3000K暖白轨道灯，与墙面成30度角，避免直接反射。照片使用的哑光相纸在斜射光下会呈现细腻的质感。</p>
+        </div>
+        <div class="step">
+          <h3>留动线</h3>
+          <p>照片前沿与观众行走区保持至少1.1米距离，让每一次驻足都不会挡住后排。78竖立的一百张照片建议采用单向动线。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <figure class="split-media">
+        <img src="https://picsum.photos/seed/v78-wall/900/700" alt="78竖立的一百张照片在墙面上的三档高度错落陈列示意" width="900" height="700" loading="lazy">
+      </figure>
+      <div>
+        <span class="kicker">空间适配</span>
+        <h2>从展厅到过道，同一套竖立逻辑</h2>
+        <p>78竖立的一百张照片并不绑定某一种空间。相同的竖立手法，可以在不同尺度里成立，只需要调整数量与观看距离。</p>
+        <ul>
+          <li>展厅：完整呈现一百张，配合编号标签与纸质导览。</li>
+          <li>书店与咖啡馆：抽取24至36张，按季节轮换，立柱保持可移动。</li>
+          <li>住宅过道：选择12张以内的竖幅作品，形成一面可以近距离细读的墙。</li>
+          <li>橱窗：利用竖幅的高度比例，把单张照片做成纵向的视觉引导。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">拍摄与输出</span>
+        <h2>让竖幅照片经得起近距离观看</h2>
+        <p>一百张照片最终会被放大到60×80厘米，因此拍摄阶段的细节保留和输出阶段的纸张选择，同样决定了竖立陈列的最终质感。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>画幅与裁切</h3>
+          <p>78竖立的一百张照片统一采用3:4竖幅。拍摄时在取景器内预留10%的安全边，避免后期裁切损失主体。</p>
+        </article>
+        <article class="card">
+          <h3>光线与饱和度</h3>
+          <p>竖幅照片在墙面上常被侧光照射，因此输出前会做一次轻微的色彩校准，让亮部保留层次、暗部不糊成一块。</p>
+        </article>
+        <article class="card">
+          <h3>纸张与装裱</h3>
+          <p>选用230克哑光艺术微喷相纸，配合无酸卡纸留白，边缘全部露白，使竖立的照片有清晰可见的边界。</p>
+        </article>
+        <article class="card">
+          <h3>立柱结构</h3>
+          <p>立柱采用可拆装铝型材，自重轻、稳定性好，单根立柱可承载两张竖幅照片，底部配隐形配重块，不损伤地面。</p>
+        </article>
+        <article class="card">
+          <h3>编号与标签</h3>
+          <p>每张照片右下角有一枚3厘米见方的编号标签，标注序号、单元名与拍摄时间，观众可按编号在导览页查阅更多信息。</p>
+        </article>
+        <article class="card">
+          <h3>维护与轮换</h3>
+          <p>哑光相纸怕潮湿，建议空间湿度保持在45%至55%。每季度轮换一次照片位置，让一百张照片重新组合，保持新鲜感。</p>
+        </article>
+      </div>
+
+      <div class="band" style="margin-top:1.6rem">
+        <div class="b-item"><b>60×80</b><span>单幅输出尺寸（厘米）</span></div>
+        <div class="b-item"><b>1.42</b><span>悬挂中心线高度（米）</span></div>
+        <div class="b-item"><b>3:4</b><span>统一竖幅比例</span></div>
+        <div class="b-item"><b>3000K</b><span>现场照明色温</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">现场动态</span>
+        <h2>近期展览与空间合作记录</h2>
+        <p>围绕78竖立的一百张照片的巡展、工作坊与空间合作，持续更新。</p>
+      </div>
+      <div class="news">
+        <article>
+          <time datetime="2026-11-28">2026年11月28日</time>
+          <h3>冬季巡展在滨江旧仓库启动</h3>
+          <p>一百张竖幅照片完成第三次换位陈列，新增六根立柱，观展动线延长至七分钟步行长度。</p>
+        </article>
+        <article>
+          <time datetime="2026-11-15">2026年11月15日</time>
+          <h3>竖立陈列工作坊开放报名</h3>
+          <p>面向空间主理人与独立摄影者，讲解高度测量、节奏排布与灯具角度，现场完成一面试拍墙。</p>
+        </article>
+        <article>
+          <time datetime="2026-10-30">2026年10月30日</time>
+          <h3>与城南书店达成季度轮换合作</h3>
+          <p>每季挑选24张竖幅照片进入书店，配合编号标签与纸质导览，读者可扫码查看单元说明。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于78竖立的一百张照片，你可能想知道</h2>
+        <p>点击问题展开答案，涵盖选片、运输、布展与版权等高频疑问。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>为什么数量固定在一百张，而不是更多？</summary>
+          <p>一百张是我们在多次布展后确认的临界数量。超过一百张，墙面会明显拥挤，观众容易产生阅读疲劳；少于一百张，序列的厚度又会被削弱。78竖立的一百张照片因此把一百作为硬性条件。</p>
+        </details>
+        <details>
+          <summary>没有展览场地，能把这套竖立陈列用在家里吗？</summary>
+          <p>可以。建议从一百张中挑选12张以内的竖幅照片，按1.42米中心线排列在过道或书房墙面，间距保持在8至12厘米。立柱可换成带配重的木质底座，视觉上更轻。</p>
+        </details>
+        <details>
+          <summary>一百张照片的运输和布展需要多长时间？</summary>
+          <p>整套作品装在两箱内，运输约一至两天。布展包含拆箱、校色、贴标签与立柱定位，两名工作人员六小时内可以完成。撤展通常更快，约四小时。</p>
+        </details>
+        <details>
+          <summary>照片可以售卖吗？</summary>
+          <p>可以。78竖立的一百张照片中的单张作品按限量版次发售，每张附编号与拍摄说明。售出后原展位会由同序列新作补入，保持一百张的完整结构。</p>
+        </details>
+        <details>
+          <summary>如何投稿参与后续的竖立陈列？</summary>
+          <p>投稿需要三张以上竖幅作品原片、每张的拍摄时间地点与一段不超过80字的说明。我们每季度评审一次，入选作品进入下一轮一百张序列的候补名单。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">联系与投稿</span>
+        <h2>把你的竖幅照片放进下一轮一百张</h2>
+        <p>欢迎展览空间、书店、咖啡馆与品牌方洽谈合作，也欢迎独立摄影者投稿。以下信息会在两个工作日内回复。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>空间合作</h3>
+          <p>提供完整陈列方案、布展执行与季度轮换服务。适合展览厅、书店、咖啡馆、买手店与品牌快闪空间，面积十八平米起。</p>
+          <p style="margin-top:.6rem"><a href="#works">查看可轮换的作品单元 →</a></p>
+        </article>
+        <article class="card">
+          <h3>投稿与媒体</h3>
+          <p>投稿请附三张以上竖幅原片与拍摄说明。媒体转载请联系获取现场图片包与展览文字资料，注明来源即可。</p>
+          <p style="margin-top:.6rem"><a href="#faq">查看投稿常见问题 →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>78竖立的一百张照片</h4>
+        <p style="font-size:.9rem;color:#a9b7d3;margin:0">一个关于竖幅照片竖立陈列的持续项目，以一百张为数量刻度，记录观看、光线与空间的关系。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">项目缘起</a></li>
+          <li><a href="#works">作品索引</a></li>
+          <li><a href="#display">陈列方案</a></li>
+          <li><a href="#craft">拍摄与输出</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多信息</h4>
+        <ul>
+          <li><a href="#news">现场动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系与投稿</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 78竖立的一百张照片 · 竖幅照片竖立陈列项目</span>
+      <span>关键词：78竖立的一百张照片 · 竖幅照片 · 照片墙陈列</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var nav = document.getElementById('mainNav');
+  var toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-show'); }, 2000);
+  }
+
+  var gallery = document.getElementById('gallery');
+  var works = Array.prototype.slice.call(gallery.querySelectorAll('.work'));
+  var searchInput = document.getElementById('searchInput');
+  var chips = document.getElementById('chips');
+  var filterNote = document.getElementById('filterNote');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    works.forEach(function(w){
+      var tagOk = activeTag === 'all' || w.dataset.tag === activeTag;
+      var keyOk = !q || w.dataset.key.toLowerCase().indexOf(q) !== -1;
+      var ok = tagOk && keyOk;
+      w.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var old = document.getElementById('emptyBox');
+    if(old) old.remove();
+    if(shown === 0){
+      var box = document.createElement('div');
+      box.className = 'empty';
+      box.id = 'emptyBox';
+      box.textContent = '没有找到匹配的单元，换一个关键词或点击“全部”试试。';
+      gallery.appendChild(box);
+      filterNote.textContent = '当前没有匹配结果，可尝试搜索“城市”“夜景”或“人物”。';
+    }else{
+      var tagText = activeTag === 'all' ? '全部主题' : activeTag + '主题';
+      filterNote.textContent = '当前展示 ' + shown + ' 个单元（' + tagText + '），共收录于一百张竖幅照片之中。';
+    }
+  }
+
+  chips.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    chips.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+    activeTag = btn.dataset.tag;
+    applyFilter();
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  gallery.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var base = parseInt(likeBtn.dataset.count, 10);
+      if(likeBtn.classList.contains('is-liked')){
+        likeBtn.classList.remove('is-liked');
+        span.textContent = base;
+      }else{
+        likeBtn.classList.add('is-liked');
+        span.textContent = base + 1;
+        showToast('已为这张竖幅照片点赞');
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      if(saveBtn.classList.contains('is-saved')){
+        saveBtn.classList.remove('is-saved');
+        saveBtn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        saveBtn.classList.add('is-saved');
+        saveBtn.textContent = '★ 已收藏';
+        showToast('已收藏到你的照片墙清单');
+      }
+    }
+  });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('is-show'); }
+    else{ toTop.classList.remove('is-show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  var links = nav.querySelectorAll('a');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){
+          a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id);
+        });
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(s){ io.observe(s); });
+})();
+</script>
+</body>
+</html>
