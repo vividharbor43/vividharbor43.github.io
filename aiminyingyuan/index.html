@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爱民影院_城市社区影院在线选座_公益放映与观影指南</title>
+<meta name="description" content="爱民影院立足社区，提供在线选座、排片查询、公益放映与观影指南，让邻里在家门口享受舒适实惠的电影时光。">
+<meta name="keywords" content="爱民影院,社区影院,在线选座,公益放映,观影指南">
+<meta name="theme-color" content="#12356b">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#12356b;
+    --brand-2:#2f6fd0;
+    --accent:#e8a33d;
+    --accent-soft:#fdf3e2;
+    --ink:#1b2333;
+    --ink-2:#495468;
+    --line:#dde3ee;
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 8px 28px rgba(18,53,107,.10);
+    --shadow-hover:0 16px 40px rgba(18,53,107,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,1.6vw,17px);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{line-height:1.3;color:var(--brand);margin:0 0 .6em}
+  h1{font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:.5px}
+  h2{font-size:clamp(1.3rem,2.8vw,1.9rem)}
+  h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+  p{margin:0 0 1em}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#2a1a00;padding:.6em 1em;z-index:999}
+  .skip:focus{left:8px;top:8px}
+
+  /* ---------- 头部 ---------- */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.7rem 0;flex-wrap:wrap;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.55rem;
+    font-weight:800;font-size:clamp(1.15rem,2.4vw,1.4rem);
+    color:var(--brand);letter-spacing:1px;
+  }
+  .logo .mark{
+    width:38px;height:38px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2) 70%);
+    display:grid;place-items:center;color:#fff;font-size:1.05rem;
+    box-shadow:0 4px 12px rgba(47,111,208,.35);
+  }
+  .nav-toggle{
+    display:none;background:none;border:1px solid var(--line);border-radius:10px;
+    padding:.4rem .7rem;font-size:1.1rem;color:var(--brand);cursor:pointer;
+  }
+  nav.mainnav ul{
+    display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;
+  }
+  nav.mainnav a{
+    display:block;padding:.45rem .8rem;border-radius:9px;
+    color:var(--ink-2);font-weight:600;font-size:.95rem;
+    transition:background .2s,color .2s;
+  }
+  nav.mainnav a:hover,nav.mainnav a:focus-visible{
+    background:var(--accent-soft);color:var(--brand);text-decoration:none;
+    outline:none;
+  }
+  .header-actions{display:flex;align-items:center;gap:.6rem}
+  .search-box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.15rem .2rem .15rem .9rem}
+  .search-box input{
+    border:none;background:transparent;outline:none;padding:.45rem 0;
+    width:clamp(120px,18vw,190px);color:var(--ink);font-size:.9rem;
+  }
+  .search-box button{
+    border:none;background:var(--brand);color:#fff;border-radius:999px;
+    padding:.42rem .95rem;font-size:.85rem;cursor:pointer;font-weight:600;
+    transition:background .2s;
+  }
+  .search-box button:hover{background:var(--brand-2)}
+  .btn-primary{
+    display:inline-block;background:var(--brand);color:#fff;border:none;
+    padding:.7rem 1.5rem;border-radius:999px;font-weight:700;cursor:pointer;
+    box-shadow:0 6px 18px rgba(18,53,107,.28);transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);background:var(--brand-2);box-shadow:0 10px 26px rgba(47,111,208,.36);text-decoration:none}
+  .btn-ghost{
+    display:inline-block;background:#fff;color:var(--brand);border:1.5px solid var(--brand);
+    padding:.6rem 1.3rem;border-radius:999px;font-weight:700;cursor:pointer;transition:background .2s,color .2s;
+  }
+  .btn-ghost:hover{background:var(--brand);color:#fff;text-decoration:none}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#0c274f 0%,#12356b 45%,#2f6fd0 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(232,163,61,.30),transparent 55%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;
+    padding:clamp(2.4rem,6vw,4.6rem) 0;
+  }
+  .hero h1{color:#fff}
+  .hero .lead{color:#d9e4f7;font-size:clamp(.98rem,1.7vw,1.1rem);max-width:36em}
+  .hero-badges{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 1.6rem}
+  .badge{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:.3rem .9rem;font-size:.84rem;color:#eaf1fc;
+  }
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+  .hero-cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+  .hero-cta .btn-ghost:hover{background:#fff;color:var(--brand)}
+  .hero-figure{
+    position:relative;border-radius:18px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.2);
+  }
+  .hero-figure img{aspect-ratio:4/3;object-fit:cover}
+  .hero-figure figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:1.6rem .9rem .7rem;font-size:.8rem;color:#e8eefb;
+    background:linear-gradient(transparent,rgba(4,16,38,.85));
+  }
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+    border-top:1px solid rgba(255,255,255,.18);padding-top:1.2rem;margin-top:.4rem;
+  }
+  .hero-stats strong{display:block;font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--accent)}
+  .hero-stats span{font-size:.82rem;color:#cfdcf3}
+
+  /* ---------- 通用 Section ---------- */
+  section{padding:clamp(2.4rem,5vw,4rem) 0}
+  .sec-head{max-width:44em;margin-bottom:1.8rem}
+  .sec-head .kicker{
+    display:inline-block;color:var(--brand-2);font-weight:800;font-size:.82rem;
+    letter-spacing:2px;text-transform:uppercase;margin-bottom:.35rem;
+  }
+  .sec-head p{color:var(--ink-2)}
+  .tint{background:#fff}
+
+  /* ---------- 特色 ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .feature{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .feature:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c3d3ee}
+  .feature .ico{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--accent-soft);color:#9c6500;font-size:1.35rem;margin-bottom:.9rem;
+  }
+  .feature h3{margin-bottom:.4rem}
+  .feature p{color:var(--ink-2);font-size:.94rem;margin:0}
+
+  /* ---------- 排片表 ---------- */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:.4rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+    transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .showlist{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .show-card{
+    display:grid;grid-template-columns:104px 1fr;gap:1rem;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:.9rem;box-shadow:0 3px 12px rgba(18,53,107,.06);
+    transition:transform .22s,box-shadow .22s;
+  }
+  .show-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+  .show-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+  .show-card h3{font-size:1.02rem;margin-bottom:.25rem}
+  .meta{font-size:.82rem;color:var(--ink-2);margin:0 0 .2rem}
+  .tag{
+    display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .55rem;
+    border-radius:6px;background:var(--accent-soft);color:#8a5a00;margin-right:.3rem;
+  }
+  .tag.b{background:#e6efff;color:#1d4ea0}
+  .seat-row{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;gap:.5rem;flex-wrap:wrap}
+  .seat-row .price{font-weight:800;color:#b3540a;font-size:.95rem}
+  .mini-btn{
+    border:1.5px solid var(--brand-2);background:#fff;color:var(--brand-2);
+    border-radius:8px;padding:.28rem .7rem;font-size:.8rem;font-weight:700;cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  .mini-btn:hover,.mini-btn[aria-pressed="true"]{background:var(--brand-2);color:#fff}
+  .mini-btn.saved{background:var(--accent);border-color:var(--accent);color:#3a2400}
+  .empty-hint{
+    display:none;padding:1.4rem;text-align:center;color:var(--ink-2);
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  /* ---------- 公益放映 ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .split figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .split figure img{aspect-ratio:16/11;object-fit:cover}
+  .split figcaption{font-size:.8rem;color:var(--ink-2);padding:.55rem .9rem;background:#fff;border-top:1px solid var(--line)}
+  .checklist{list-style:none;padding:0;margin:1rem 0}
+  .checklist li{position:relative;padding-left:1.8rem;margin-bottom:.55rem;color:var(--ink-2)}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:0;width:1.25rem;height:1.25rem;
+    border-radius:50%;background:var(--accent-soft);color:#8a5a00;
+    display:grid;place-items:center;font-size:.78rem;font-weight:900;
+  }
+
+  /* ---------- 数据 ---------- */
+  .numbers{background:linear-gradient(135deg,#0d2a52,#1d4a8f);color:#fff}
+  .numbers .grid-3{text-align:center}
+  .num-card{padding:1rem}
+  .num-card b{display:block;font-size:clamp(1.8rem,4.5vw,2.7rem);color:var(--accent);line-height:1.1}
+  .num-card span{color:#cfdcf3;font-size:.9rem}
+
+  /* ---------- 评价 ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .review{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.7rem;
+    transition:box-shadow .2s,transform .2s;
+  }
+  .review:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+  .review .stars{color:var(--accent);letter-spacing:2px;font-size:.9rem}
+  .review blockquote{margin:0;color:var(--ink-2);font-size:.94rem}
+  .review .who{display:flex;align-items:center;gap:.6rem;margin-top:auto}
+  .avatar{
+    width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:#e6efff;color:var(--brand);font-weight:800;font-size:.85rem;
+  }
+  .who small{display:block;color:var(--ink-2);font-size:.78rem}
+  .who b{font-size:.9rem;color:var(--ink)}
+  .like-btn{
+    align-self:flex-start;margin-top:.2rem;border:none;background:var(--bg);
+    border-radius:999px;padding:.3rem .85rem;font-size:.82rem;color:var(--ink-2);
+    cursor:pointer;transition:background .2s,color .2s;
+  }
+  .like-btn:hover{background:#e6efff;color:var(--brand)}
+  .like-btn.liked{background:var(--brand);color:#fff}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:52em;margin:0 auto}
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+  .faq-item h3{margin:0;font-size:1rem}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:1rem 1.2rem;font-weight:700;color:var(--brand);font-size:1rem;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q:hover{background:#f2f6fd}
+  .faq-q .arw{transition:transform .25s;color:var(--brand-2)}
+  .faq-item.open .faq-q .arw{transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .faq-a p{padding:0 1.2rem 1rem;margin:0;color:var(--ink-2);font-size:.94rem}
+
+  /* ---------- 订阅 / 页脚 ---------- */
+  .sub-band{
+    background:linear-gradient(120deg,#12356b,#2f6fd0);color:#fff;border-radius:20px;
+    padding:clamp(1.6rem,4vw,2.6rem);display:grid;grid-template-columns:1.2fr 1fr;
+    gap:1.5rem;align-items:center;box-shadow:var(--shadow);
+  }
+  .sub-band h2{color:#fff;margin-bottom:.4rem}
+  .sub-band p{color:#d9e4f7;margin:0;font-size:.94rem}
+  .sub-form{display:flex;gap:.5rem;flex-wrap:wrap}
+  .sub-form input{
+    flex:1 1 180px;border:none;border-radius:999px;padding:.75rem 1.1rem;
+    font-size:.92rem;outline:none;color:var(--ink);
+  }
+  .sub-form input:focus{box-shadow:0 0 0 3px rgba(232,163,61,.8)}
+  .sub-form button{border:none;background:var(--accent);color:#3a2400;font-weight:800;border-radius:999px;padding:.75rem 1.4rem;cursor:pointer}
+  .sub-form button:hover{background:#f2b756}
+
+  footer.site{background:#0b2murder}
+  footer.site{background:#0b2244;color:#c8d5ea;padding:2.6rem 0 1.4rem;margin-top:3rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+  footer.site h3{color:#fff;font-size:.95rem;letter-spacing:1px}
+  footer.site a{color:#c8d5ea;font-size:.9rem}
+  footer.site a:hover{color:#fff}
+  footer.site ul{list-style:none;padding:0;margin:0}
+  footer.site li{margin-bottom:.45rem}
+  footer.site p{font-size:.88rem;color:#a9bbd8}
+  .copyright{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+    font-size:.8rem;color:#8fa4c6;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  }
+
+  /* ---------- 弹窗 / Toast / 回顶 ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+    background:#0b2244;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+    font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:300;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(9,22,44,.55);display:none;
+    place-items:center;padding:1rem;z-index:400;
+  }
+  .modal-mask.open{display:grid}
+  .modal{
+    background:#fff;border-radius:16px;max-width:440px;width:100%;padding:1.6rem;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;
+  }
+  .modal h3{margin-bottom:.6rem}
+  .modal p{font-size:.92rem;color:var(--ink-2)}
+  .modal .close{
+    position:absolute;top:.7rem;right:.8rem;border:none;background:var(--bg);
+    width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--ink-2);
+  }
+  .modal .close:hover{background:#e6efff;color:var(--brand)}
+  .modal label{display:block;font-size:.85rem;font-weight:700;margin:.6rem 0 .25rem}
+  .modal input,.modal textarea{
+    width:100%;border:1px solid var(--line);border-radius:9px;padding:.55rem .75rem;
+    font-family:inherit;font-size:.9rem;outline:none;
+  }
+  .modal input:focus,.modal textarea:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,111,208,.18)}
+  #toTop{
+    position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+    border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 8px 24px rgba(18,53,107,.4);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:250;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{transform:translateY(-3px);background:var(--brand-2)}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+    .hero-figure{max-width:620px}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .reviews{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr}
+    .sub-band{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:block}
+    nav.mainnav{
+      flex-basis:100%;max-height:0;overflow:hidden;transition:max-height .3s ease;
+    }
+    nav.mainnav.open{max-height:340px;padding-bottom:.6rem}
+    nav.mainnav ul{flex-direction:column;gap:.1rem}
+    nav.mainnav a{padding:.6rem .8rem}
+    .header-actions{flex-basis:100%;}
+    .search-box{flex:1}
+    .search-box input{width:100%}
+    .grid-3,.reviews{grid-template-columns:1fr}
+    .showlist{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:repeat(3,1fr);gap:.5rem}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:480px){
+    .show-card{grid-template-columns:84px 1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-badges .badge{font-size:.78rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap topbar">
+    <a class="logo" href="#top" aria-label="爱民影院首页">
+      <span class="mark" aria-hidden="true">影</span>
+      爱民影院
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainnav">☰ 导航</button>
+
+    <nav class="mainnav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">影院特色</a></li>
+        <li><a href="#schedule">今日排片</a></li>
+        <li><a href="#public">公益放映</a></li>
+        <li><a href="#numbers">邻里数据</a></li>
+        <li><a href="#reviews">观众口碑</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-box" role="search">
+        <label for="siteSearch" class="sr-only" style="position:absolute;left:-9999px">搜索影片</label>
+        <input id="siteSearch" type="search" placeholder="搜索影片 / 活动" autocomplete="off">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 首屏 -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="heroTitle">爱民影院：开在街角的电影院，把好电影留给邻里</h1>
+        <p class="lead">爱民影院是一家面向城市社区的连锁影院品牌，坚持小厅放映、亲民票价与细致服务。我们在全市六个生活片区设有影厅，每周安排新片首映、周末亲子场与公益专场，让看一场电影成为下楼就能完成的小事。</p>
+        <div class="hero-badges">
+          <span class="badge">社区步行可达</span>
+          <span class="badge">小厅舒适观影</span>
+          <span class="badge">在线选座</span>
+          <span class="badge">公益专场</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#schedule">查看今日排片</a>
+          <a class="btn-ghost" href="#public">了解公益放映</a>
+        </div>
+        <div class="hero-stats" aria-label="影院概况">
+          <div><strong>6</strong><span>社区影厅</span></div>
+          <div><strong>52</strong><span>每周场次</span></div>
+          <div><strong>19.9</strong><span>起 惠民票价（元）</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="爱民影院影厅内整齐的红色座椅与银幕" width="900" height="675" loading="eager">
+        <figcaption>爱民影院社区影厅实景：76 座小厅，座椅间距更宽，走廊留足轮椅通道。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 特色 -->
+  <section id="features" class="tint" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Why Aimin</span>
+        <h2 id="featTitle">爱民影院的四件小事，决定了观影体验的差别</h2>
+        <p>我们把影院开在居民区里，把服务做进细节里。从购票到散场，爱民影院希望在每一个环节都让观众少走一步路、少操一份心。</p>
+      </div>
+      <div class="grid-3">
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🏠</div>
+          <h3>楼下就能到的社区影厅</h3>
+          <p>六家门店全部位于成熟生活片区，步行或骑行十分钟可达。爱民影院不做大型商业综合体的远距离观影，而是把银幕搬到居民日用动线旁边，下班顺路、饭后散步都能看一场。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🪑</div>
+          <h3>小厅宽排距，坐得舒服</h3>
+          <p>主力影厅设置 56 至 96 个座位，前后排间距较常规影院增加约 8 厘米，配合可调节扶手与低反光银幕。爱民影院相信，小厅的安静与松弛，是社区影院最值得保留的部分。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🎫</div>
+          <h3>票价透明，不玩套路</h3>
+          <p>普通场次惠民价 19.9 元起，3D 与特效厅单独标价，服务费在选座页明示。爱民影院坚持不设置隐藏收费，老年观众、儿童与残障观众凭证件另有优惠。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>每周更新的邻里片单</h3>
+          <p>院线新片、经典修复、纪录电影与亲子动画混合编排，每周末固定开设家庭场。爱民影院会根据社区观众反馈调整片单，让排片真正跟着邻居的口味走。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🤝</div>
+          <h3>公益专场与志愿服务</h3>
+          <p>每月两场公益放映，面向社区老人、环卫工人与志愿者家庭免费开放。爱民影院联合街道文化站组织映后交流，把一次观影延伸成一次邻里对话。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">📱</div>
+          <h3>线上选座，到店即取</h3>
+          <p>在本页即可完成场次筛选、座位预览与收藏。爱民影院支持到店自助机取票与电子票入场，散场前还会推送下一场次提醒，减少排队等待。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 排片 -->
+  <section id="schedule" aria-labelledby="schTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Schedule</span>
+        <h2 id="schTitle">今日排片与观影选择</h2>
+        <p>以下为爱民影院 12 月 3 日部分场次。可按类型筛选，点击「收藏场次」可标记心仪影片，页面会即时反馈收藏状态。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="按类型筛选影片">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="剧情" aria-pressed="false">剧情</button>
+        <button class="chip" data-filter="动画" aria-pressed="false">动画</button>
+        <button class="chip" data-filter="纪录" aria-pressed="false">纪录</button>
+        <button class="chip" data-filter="经典" aria-pressed="false">经典修复</button>
+      </div>
+
+      <div class="showlist" id="showlist">
+        <article class="show-card" data-type="剧情">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=300&q=60" alt="爱民影院剧情片《长夜灯火》放映海报画面" loading="lazy" width="300" height="400">
+          <div>
+            <h3>长夜灯火</h3>
+            <p class="meta"><span class="tag">剧情</span>2 号厅 19:30 · 118 分钟</p>
+            <p class="meta">小城一家夜班便利店的三年，讲述普通人的相互照看。</p>
+            <div class="seat-row">
+              <span class="price">¥24.9 起</span>
+              <button class="mini-btn favorite" type="button" aria-pressed="false">收藏场次</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-type="动画">
+          <img src="https://images.unsplash.com/photo-1596727147705-61a532a659bd?auto=format&fit=crop&w=300&q=60" alt="爱民影院亲子动画场《云上邮差》海报画面" loading="lazy" width="300" height="400">
+          <div>
+            <h3>云上邮差</h3>
+            <p class="meta"><span class="tag b">动画</span>1 号厅 16:00 · 96 分钟</p>
+            <p class="meta">周末亲子场，一位会飞的邮差为山谷送去迟到的信。</p>
+            <div class="seat-row">
+              <span class="price">¥19.9 起</span>
+              <button class="mini-btn favorite" type="button" aria-pressed="false">收藏场次</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-type="纪录">
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=60" alt="爱民影院纪录电影《一条街的四季》放映现场" loading="lazy" width="300" height="400">
+          <div>
+            <h3>一条街的四季</h3>
+            <p class="meta"><span class="tag">纪录</span>3 号厅 14:00 · 84 分钟</p>
+            <p class="meta">记录老街区十二个月的烟火日常，映后有社区对谈。</p>
+            <div class="seat-row">
+              <span class="price">公益场 免费</span>
+              <button class="mini-btn favorite" type="button" aria-pressed="false">收藏场次</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-type="经典">
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=300&q=60" alt="爱民影院经典修复单元放映厅光影" loading="lazy" width="300" height="400">
+          <div>
+            <h3>老电影修复单元</h3>
+            <p class="meta"><span class="tag b">经典</span>4 号厅 20:10 · 105 分钟</p>
+            <p class="meta">四部经典影片数字修复版联映，配发映前导赏手册。</p>
+            <div class="seat-row">
+              <span class="price">¥22.0 起</span>
+              <button class="mini-btn favorite" type="button" aria-pressed="false">收藏场次</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-type="剧情">
+          <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=300&q=60" alt="爱民影院剧情新片《冬季来信》放映画面" loading="lazy" width="300" height="400">
+          <div>
+            <h3>冬季来信</h3>
+            <p class="meta"><span class="tag">剧情</span>2 号厅 13:20 · 102 分钟</p>
+            <p class="meta">一封跨越十年的信件，串起两代人的选择与和解。</p>
+            <div class="seat-row">
+              <span class="price">¥21.9 起</span>
+              <button class="mini-btn favorite" type="button" aria-pressed="false">收藏场次</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="show-card" data-type="动画">
+          <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=300&q=60" alt="爱民影院儿童专场动画片放映影厅" loading="lazy" width="300" height="400">
+          <div>
+            <h3>小小露天电影院</h3>
+            <p class="meta"><span class="tag b">动画</span>1 号厅 10:30 · 88 分钟</p>
+            <p class="meta">儿童专场，影厅调低音量，允许小朋友轻声交流。</p>
+            <div class="seat-row">
+              <span class="price">¥19.9 起</span>
+              <button class="mini-btn favorite" type="button" aria-pressed="false">收藏场次</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-hint" id="emptyHint">该类型暂无放映场次，试试其他类型，或查看公益放映安排。</p>
+    </div>
+  </section>
+
+  <!-- 公益放映 -->
+  <section id="public" class="tint" aria-labelledby="pubTitle">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=900&q=70" alt="爱民影院公益放映活动现场，社区居民一起观影交流" loading="lazy" width="900" height="619">
+        <figcaption>爱民影院公益专场：每月第二个周六上午，凭社区证件免费入场。</figcaption>
+      </figure>
+      <div>
+        <span class="kicker">Community Screen</span>
+        <h2 id="pubTitle">公益放映：让电影回到邻里中间</h2>
+        <p>爱民影院把每月两场公益放映视为品牌的本分。我们会挑选适合全龄观看的影片，提前一周在门店公告栏与线上同步排期，并为行动不便的观众预留走道座位。</p>
+        <ul class="checklist">
+          <li>每场预留 30 个免费座位，支持线上预约与电话预留。</li>
+          <li>映后设置 15 分钟交流，由社区志愿者主持。</li>
+          <li>逢传统节日加设主题专场，如冬至家庭电影夜。</li>
+          <li>联合街道文化站，为志愿者家庭提供优先入场。</li>
+        </ul>
+        <button class="btn-primary" type="button" id="openSubmit">预约公益场座位</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section id="numbers" class="numbers" aria-labelledby="numTitle">
+    <div class="wrap">
+      <div class="sec-head" style="max-width:40em">
+        <span class="kicker" style="color:#f0c47a">Neighbourhood Data</span>
+        <h2 id="numTitle" style="color:#fff">爱民影院的邻里账本</h2>
+        <p style="color:#cfdcf3">数据来自 2026 年度运营统计。我们更愿意用这些数字，说明一家社区影院怎样与居民长期相处。</p>
+      </div>
+      <div class="grid-3">
+        <div class="num-card"><b>12.6万</b><span>年度观影人次</span></div>
+        <div class="num-card"><b>86%</b><span>周边三公里观众占比</span></div>
+        <div class="num-card"><b>24场</b><span>全年公益放映场次</span></div>
+        <div class="num-card"><b>4.8/5</b><span>观众满意度评分</span></div>
+        <div class="num-card"><b>1,900+</b><span>已登记邻里会员</span></div>
+        <div class="num-card"><b>9.2年</b><span>品牌平均门店服务年限</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 口碑 -->
+  <section id="reviews" aria-labelledby="revTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Voices</span>
+        <h2 id="revTitle">观众怎么说爱民影院</h2>
+        <p>这些评价来自门店留言册与线上回访。点赞可以让你认同的观影感受被更多人看见。</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <blockquote>“带爸妈来过两次，座位宽敞、声音不吵，散场走五分钟就到家。爱民影院最难得的是不催不赶，老人慢慢走也没人挤。”</blockquote>
+          <button class="like-btn" type="button" data-count="42">♡ 有用 <span>42</span></button>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">周</span>
+            <div><b>周女士</b><small>梧桐里社区居民</small></div>
+          </div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="五星评价">★★★★★</div>
+          <blockquote>“周末亲子场是固定安排，影厅亮度柔和、音量低一些，小朋友坐得住。看完还能在门口换绘本，孩子每个月都惦记。”</blockquote>
+          <button class="like-btn" type="button" data-count="35">♡ 有用 <span>35</span></button>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">陈</span>
+            <div><b>陈先生</b><small>两个孩子家长</small></div>
+          </div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="四星半评价">★★★★☆</div>
+          <blockquote>“票价实在，片单也不糊弄，经典修复单元选片很有眼光。唯一希望是晚场次再多一点，下班赶过来偶尔会差几分钟。”</blockquote>
+          <button class="like-btn" type="button" data-count="28">♡ 有用 <span>28</span></button>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">林</span>
+            <div><b>林同学</b><small>附近高校学生</small></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="tint" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于爱民影院的常见问题</h2>
+        <p>首次到店的观众最常询问的几件事，点击问题即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">第一次去爱民影院，需要提前多久到店？<span class="arw" aria-hidden="true">▾</span></button></h3>
+          <div class="faq-a"><p>建议提前 15 分钟到店。线上购票后可在自助机扫码取票，凭电子票二维码也可直接入场。节假日与首映场观众较多，提前 20 分钟更从容。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">儿童、老人有优惠吗？<span class="arw" aria-hidden="true">▾</span></button></h3>
+          <div class="faq-a"><p>有的。身高 1.3 米以下儿童在家长陪同下可购买儿童票，60 岁以上观众持有效证件享受老人优惠价。公益专场则面向符合条件的社区居民免费开放。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">可以自带食物进场吗？<span class="arw" aria-hidden="true">▾</span></button></h3>
+          <div class="faq-a"><p>爱民影院允许携带无异味、无酒精的简餐零食，建议使用无响声包装。热食、汤品与气味较重的食物请在一层休息区享用，以免影响他人观影。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">如何预约公益放映场次？<span class="arw" aria-hidden="true">▾</span></button></h3>
+          <div class="faq-a"><p>公益场次通常提前七天开放预约。可在本页点击“预约公益场座位”填写信息，或到门店前台登记。座位有限，预约成功后请按时到场，临时不能前往可提前一日取消。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button" aria-expanded="false">停车与交通方便吗？<span class="arw" aria-hidden="true">▾</span></button></h3>
+          <div class="faq-a"><p>六家门店均邻近公交站，步行三到八分钟。门店周边设有非机动车停放区，自驾观众可使用合作停车场的观影优惠时段，具体以门店公告为准。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section aria-labelledby="subTitle">
+    <div class="wrap">
+      <div class="sub-band">
+        <div>
+          <h2 id="subTitle">订阅爱民影院每周片单</h2>
+          <p>每周四发送下一周排片、公益场预约提醒与会员专属优惠，不打扰、可随时取消。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <label for="subMail" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="subMail" type="email" placeholder="请输入你的邮箱" required>
+          <button type="submit">订阅片单</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>爱民影院</h3>
+        <p>开在社区里的连锁影院，小厅放映、亲民票价、公益同行。愿你下楼就能看一场好电影。</p>
+        <p>客服热线：400-800-1266（每日 9:00–22:00）</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">影院特色</a></li>
+          <li><a href="#schedule">今日排片</a></li>
+          <li><a href="#public">公益放映</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>门店分布</h3>
+        <ul>
+          <li>梧桐里店 · 2 号厅</li>
+          <li>南桥社区店 · 1 号厅</li>
+          <li>河畔新苑店 · 4 号厅</li>
+          <li>长乐坊店 · 3 号厅</li>
+        </ul>
+      </div>
+      <div>
+        <h3>关注与帮助</h3>
+        <ul>
+          <li><a href="#reviews">观众口碑</a></li>
+          <li><a href="#numbers">邻里数据</a></li>
+          <li><a href="#top">回到页首</a></li>
+          <li><button type="button" class="faq-q" style="padding:0;color:#c8d5ea;font-weight:400;font-size:.9rem" id="copyLink">复制本页链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 爱民影院 保留所有权利</span>
+      <span>社区影院 · 公益放映 · 观影指南</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" type="button" id="modalClose" aria-label="关闭">✕</button>
+    <h3 id="modalTitle">预约公益场座位</h3>
+    <p>请留下称呼与联系方式，门店将在开场前一日与你确认座位。</p>
+    <form id="submitForm">
+      <label for="mName">称呼</label>
+      <input id="mName" type="text" placeholder="如：王阿姨" required>
+      <label for="mPhone">联系电话</label>
+      <input id="mPhone" type="tel" placeholder="请输入手机号" required>
+      <label for="mNote">备注（可选）</label>
+      <textarea id="mNote" rows="2" placeholder="如需要无障碍座位、随行人数等"></textarea>
+      <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn-primary" type="submit">提交预约</button>
+        <button class="btn-ghost" type="button" id="modalCancel">稍后再说</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"MovieTheater",
+  "name":"爱民影院",
+  "description":"爱民影院是面向城市社区的连锁影院品牌，提供在线选座、公益放映与观影指南。",
+  "url":"https://www.aimin-cinema.example",
+  "telephone":"400-800-1266",
+  "openingHours":"Mo-Su 09:00-23:30",
+  "areaServed":"城市社区生活片区",
+  "priceRange":"¥19.9起",
+  "makesOffer":{
+    "@type":"Offer",
+    "name":"社区惠民观影场",
+    "priceCurrency":"CNY",
+    "price":"19.9"
+  },
+  "aggregateRating":{
+    "@type":"AggregateRating",
+    "ratingValue":"4.8",
+    "reviewCount":"1926"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById("navToggle");
+  var nav=document.getElementById("mainnav");
+  navToggle.addEventListener("click",function(){
+    var open=nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded",open?"true":"false");
+  });
+  nav.addEventListener("click",function(e){
+    if(e.target.tagName==="A" && window.innerWidth<=768){
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove("show");},2200);
+  }
+
+  /* 搜索过滤 */
+  var searchInput=document.getElementById("siteSearch");
+  var searchBtn=document.getElementById("searchBtn");
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".show-card"));
+  var emptyHint=document.getElementById("emptyHint");
+  var activeType="all";
+
+  function applyFilter(){
+    var q=(searchInput.value||"").trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var type=card.getAttribute("data-type");
+      var text=card.textContent.toLowerCase();
+      var okType=(activeType==="all")||(type===activeType);
+      var okText=(q==="")||text.indexOf(q)>-1;
+      var show=okType&&okText;
+      card.style.display=show?"":"none";
+      if(show)visible++;
+    });
+    emptyHint.style.display=visible===0?"block":"none";
+  }
+  searchBtn.addEventListener("click",function(){
+    applyFilter();
+    if(searchInput.value.trim()!==""){
+      showToast("已按“"+searchInput.value.trim()+"”筛选场次");
+    }
+  });
+  searchInput.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();searchBtn.click();}
+  });
+  searchInput.addEventListener("input",function(){
+    if(searchInput.value===""){applyFilter();}
+  });
+
+  /* 标签筛选 */
+  var chips=Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      chips.forEach(function(c){c.setAttribute("aria-pressed","false");});
+      chip.setAttribute("aria-pressed","true");
+      activeType=chip.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll(".favorite").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var on=btn.getAttribute("aria-pressed")==="true";
+      btn.setAttribute("aria-pressed",on?"false":"true");
+      btn.classList.toggle("saved",!on);
+      btn.textContent=on?"收藏场次":"已收藏 ✓";
+      showToast(on?"已取消收藏":"已收藏该场次，开场前将提醒你");
+    });
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll(".like-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var span=btn.querySelector("span");
+      var n=parseInt(span.textContent,10)||0;
+      var liked=btn.classList.toggle("liked");
+      span.textContent=liked?(n+1):(n-1);
+      btn.innerHTML=(liked?"♥ 已赞 ":"♡ 有用 ")+"<span>"+span.textContent+"</span>";
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll(".faq-q").forEach(function(q){
+    if(q.id==="copyLink")return;
+    q.addEventListener("click",function(){
+      var item=q.closest(".faq-item");
+      var panel=item.querySelector(".faq-a");
+      var open=item.classList.toggle("open");
+      q.setAttribute("aria-expanded",open?"true":"false");
+      panel.style.maxHeight=open?(panel.scrollHeight+"px"):"0px";
+    });
+  });
+
+  /* 弹窗 */
+  var mask=document.getElementById("modalMask");
+  var openSubmit=document.getElementById("openSubmit");
+  var modalClose=document.getElementById("modalClose");
+  var modalCancel=document.getElementById("modalCancel");
+  function openModal(){mask.classList.add("open");document.getElementById("mName").focus();}
+  function closeModal(){mask.classList.remove("open");}
+  openSubmit.addEventListener("click",openModal);
+  modalClose.addEventListener("click",closeModal);
+  modalCancel.addEventListener("click",closeModal);
+  mask.addEventListener("click",function(e){if(e.target===mask)closeModal();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+
+  document.getElementById("submitForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("mName").value.trim();
+    var phone=document.getElementById("mPhone").value.trim();
+    if(name===""||phone===""){
+      showToast("请填写称呼与联系电话");
+      return;
+    }
+    closeModal();
+    this.reset();
+    showToast("预约已提交，门店将在开场前一日联系你");
+  });
+
+  /* 订阅 */
+  document.getElementById("subForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var mail=document.getElementById("subMail").value.trim();
+    if(mail===""||mail.indexOf("@")<1){
+      showToast("请输入有效的邮箱地址");
+      return;
+    }
+    this.reset();
+    showToast("订阅成功，每周四收到爱民影院片单");
+  });
+
+  /* 复制链接 */
+  document.getElementById("copyLink").addEventListener("click",function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast("本页链接已复制");},function(){showToast("复制失败，请手动复制地址栏链接");});
+    }else{
+      showToast("请手动复制地址栏链接");
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById("toTop");
+  window.addEventListener("scroll",function(){
+    if(window.scrollY>420){toTop.classList.add("show");}
+    else{toTop.classList.remove("show");}
+  },{passive:true});
+  toTop.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+  </html>
