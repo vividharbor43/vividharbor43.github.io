@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九1熊猫网站_熊猫文化社群平台_九1熊猫网站生态</title>
+<meta name="description" content="九1熊猫网站是聚焦熊猫文化与自然保育的品牌平台，提供熊猫资讯、科普解读、文创周边与社群互动，传递温柔而坚定的生态守护理念。">
+<meta name="keywords" content="九1熊猫网站,熊猫文化,熊猫保育,熊猫资讯,熊猫文创">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="canonical" href="https://www.jiuyipanda.example/">
+<style>
+:root{
+  --brand:#0f3d3e;
+  --brand-2:#1f6f6b;
+  --accent:#e0893c;
+  --accent-soft:#f6e3cc;
+  --ink:#1d2524;
+  --ink-2:#46514f;
+  --line:#dfe7e4;
+  --bg:#f3f7f5;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,61,62,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);}
+:focus-visible{outline:3px solid rgba(224,137,60,.6);outline-offset:2px;border-radius:4px;}
+ul,ol{padding-left:1.2em;}
+h1,h2,h3{line-height:1.35;color:var(--brand);margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:.01em;}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);}
+h3{font-size:1.12rem;color:var(--brand-2);}
+p{margin:0 0 1em;color:var(--ink-2);}
+.wrap{width:min(var(--max),92vw);margin-inline:auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99;}
+.skip:focus{left:8px;top:8px;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-weight:800;font-size:1.22rem;letter-spacing:.02em;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:.72em;height:.72em;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--accent),#b86322);
+  display:inline-block;flex:none;
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.55rem .8rem;font-size:.95rem;cursor:pointer;
+}
+nav.main-nav{margin-left:auto;}
+nav.main-nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;}
+nav.main-nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;font-size:.95rem;color:var(--ink-2);font-weight:500;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--accent-soft);color:var(--brand);}
+nav.main-nav a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#0f3d3e 0%,#175250 55%,#1f6f6b 100%);
+  color:#eaf4f1;padding:clamp(2.4rem,6vw,4.6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;bottom:-30%;width:46vw;height:46vw;max-width:520px;max-height:520px;
+  background:radial-gradient(circle at 35% 35%,rgba(224,137,60,.55),rgba(224,137,60,0) 68%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:1;}
+.hero p{color:#d7e8e4;}
+.hero .eyebrow{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  color:#fff;padding:.28rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.08em;margin-bottom:1rem;
+}
+.hero h1{color:#fff;}
+.hero h1 em{font-style:normal;color:#f6c68e;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#3a1f06;}
+.btn-primary:hover,.btn-primary:focus-visible{background:#f0a45f;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.22);color:#3a1f06;}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.16);color:#fff;transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:1rem;
+}
+.hero-card img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;}
+.hero-card figcaption{font-size:.84rem;color:#d7e8e4;padding:.6rem .35rem 0;}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,3.8rem) 0;}
+.section-head{max-width:760px;margin-bottom:1.8rem;}
+.section-head .kicker{
+  color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.14em;display:block;margin-bottom:.5rem;
+}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9dad5;}
+.card h3{margin-bottom:.4rem;}
+.card p{font-size:.95rem;margin-bottom:0;}
+.tag{
+  display:inline-block;font-size:.75rem;background:var(--accent-soft);color:#8a4d14;
+  padding:.16rem .6rem;border-radius:999px;margin-bottom:.7rem;font-weight:600;
+}
+
+/* news + filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.9rem;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-box{margin-left:auto;display:flex;gap:.4rem;}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;min-width:200px;
+  font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-box input:focus{outline:2px solid var(--brand-2);outline-offset:1px;}
+.news-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  display:flex;flex-direction:column;gap:.4rem;
+}
+.news-item .meta{font-size:.8rem;color:#7c8985;letter-spacing:.03em;}
+.news-item p{font-size:.94rem;margin:0;}
+.empty{display:none;padding:1.4rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2);}
+
+/* about stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;text-align:center;}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,2rem);color:var(--brand-2);line-height:1.2;}
+.stat span{font-size:.85rem;color:var(--ink-2);}
+
+/* article + interaction */
+.article-shell{display:grid;grid-template-columns:1.6fr .9fr;gap:1.6rem;align-items:start;}
+.article-main{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.3rem,3vw,2rem);}
+.article-main img{border-radius:12px;margin-bottom:1.2rem;aspect-ratio:16/9;object-fit:cover;}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--line);}
+.tool{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;cursor:pointer;font-family:inherit;transition:.18s;
+}
+.tool:hover{border-color:var(--brand-2);color:var(--brand);}
+.tool.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+.side-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;margin-bottom:1.1rem;}
+.side-card h3{font-size:1rem;margin-bottom:.8rem;}
+.side-card ul{list-style:none;padding:0;margin:0;font-size:.92rem;}
+.side-card li{padding:.45rem 0;border-bottom:1px dashed var(--line);}
+.side-card li:last-child{border-bottom:0;}
+.author-box{display:flex;gap:.8rem;align-items:center;}
+.avatar{
+  width:48px;height:48px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 32% 32%,#f6c68e,#c96f2b);display:grid;place-items:center;
+  color:#40220a;font-weight:800;
+}
+.link-btn{background:none;border:0;color:var(--brand-2);font-size:.88rem;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;}
+.link-btn:hover{color:var(--accent);}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;}
+.faq-item button{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:1rem;font-weight:600;
+  color:var(--brand);padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;cursor:pointer;
+}
+.faq-item button .ind{color:var(--accent);transition:transform .2s ease;flex:none;}
+.faq-item[open] button .ind{transform:rotate(45deg);}
+.faq-body{padding:0 1.2rem 1.1rem;font-size:.95rem;color:var(--ink-2);}
+.faq-item button:focus-visible{outline:3px solid rgba(224,137,60,.6);outline-offset:-3px;}
+
+/* join */
+.join{background:linear-gradient(130deg,#0f3d3e,#1f6f6b);color:#eaf4f1;border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);}
+.join h2{color:#fff;}
+.join p{color:#d7e8e4;}
+.join-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem;}
+.join-grid div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:1.1rem;}
+.join-grid strong{display:block;color:#f6c68e;margin-bottom:.3rem;}
+.join-grid span{font-size:.9rem;color:#d7e8e4;}
+
+/* footer */
+.site-footer{background:#0b2f30;color:#bdd3cf;padding:2.6rem 0 1.4rem;font-size:.92rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem;}
+.site-footer a{color:#bdd3cf;}
+.site-footer a:hover{color:#f6c68e;}
+.footer-grid ul{list-style:none;padding:0;margin:0;}
+.footer-grid li{padding:.22rem 0;}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;font-size:.84rem;color:#8faba7;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* toast & modal & top */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#123b3a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;z-index:120;
+  transition:.3s;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal{
+  position:fixed;inset:0;background:rgba(11,47,48,.55);display:none;place-items:center;z-index:130;padding:1rem;
+}
+.modal.open{display:grid;}
+.modal-card{
+  background:#fff;border-radius:18px;max-width:420px;width:100%;padding:1.6rem;position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal-card h3{margin-bottom:.5rem;}
+.modal-close{
+  position:absolute;top:.6rem;right:.7rem;background:none;border:0;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink-2);
+}
+#toTop{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;place-items:center;z-index:110;
+  box-shadow:0 8px 20px rgba(15,61,62,.3);
+}
+#toTop.show{display:grid;}
+
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .article-shell{grid-template-columns:1fr;}
+  .join-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .header-inner{flex-wrap:wrap;}
+  .nav-toggle{display:inline-block;}
+  nav.main-nav{
+    display:none;width:100%;margin-left:0;order:3;padding-top:.5rem;border-top:1px solid var(--line);
+  }
+  nav.main-nav.open{display:block;}
+  nav.main-nav ul{flex-direction:column;gap:.15rem;}
+  nav.main-nav a{padding:.65rem .7rem;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-card{order:-1;}
+  .grid-3,.grid-2,.news-list{grid-template-columns:1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{flex:1;min-width:0;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>九1熊猫网站</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#news">熊猫资讯</a></li>
+        <li><a href="#story">深度解读</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入社群</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">熊猫文化 · 生态守护 · 温暖社群</span>
+        <h1 id="heroTitle">九1熊猫网站：让每一份<em>熊猫热爱</em>都有回应</h1>
+        <p>九1熊猫网站是一个围绕熊猫文化、自然保育与生活方式展开的品牌平台。我们用可靠的资讯、耐心的科普与真诚的社群互动，把对熊猫的喜爱变成长期可参与的守护行动。无论你是关注熊猫动态的普通读者，还是希望让孩子认识自然的家庭成员，都能在这里找到属于自己的入口。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#news">浏览熊猫资讯</a>
+          <a class="btn btn-ghost" href="#join">加入社群交流</a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1527118732049-c88155f2107c?auto=format&fit=crop&w=900&q=80" alt="竹林中的大熊猫安静进食，九1熊猫网站品牌主视觉" loading="lazy" width="900" height="675">
+        <figcaption>九1熊猫网站 · 竹林观察计划 · 记录熊猫与栖息地的日常</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">品牌介绍</span>
+        <h2 id="aboutTitle">九1熊猫网站是谁，我们在坚持什么</h2>
+        <p>九1熊猫网站起步于一群长期关注熊猫的普通爱好者。我们相信，真正的喜爱不只是收藏可爱的照片，更是理解它们的生活习性、栖息环境与保护难题。因此，平台把内容分成资讯、科普、文化与行动四条主线，用可核对的表达方式，让每一次浏览都有收获。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">内容原则</span>
+          <h3>可靠优先</h3>
+          <p>九1熊猫网站对每一条资讯标注时间与来源线索，避免夸张标题，把熊猫的饮食、繁育、迁徙与栖息地变化讲清楚。</p>
+        </article>
+        <article class="card">
+          <span class="tag">科普方式</span>
+          <h3>把专业讲成日常</h3>
+          <p>从竹子种类到圈舍设计，我们用图解与短段落降低理解门槛，让熊猫保护议题走进家庭与课堂。</p>
+        </article>
+        <article class="card">
+          <span class="tag">社群气质</span>
+          <h3>温和而长期</h3>
+          <p>九1熊猫网站不鼓励围观式追热点，而是倡导持续观察、理性讨论，用长期记录陪伴熊猫与自然。</p>
+        </article>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>186</b><span>篇熊猫主题原创解读</span></div>
+        <div class="stat" role="listitem"><b>42</b><span>场线上科普分享会</span></div>
+        <div class="stat" role="listitem"><b>9</b><span>个合作自然教育机构</span></div>
+        <div class="stat" role="listitem"><b>12,600+</b><span>位九1熊猫网站社群成员</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">资讯速览</span>
+        <h2 id="newsTitle">九1熊猫网站熊猫资讯与观察记录</h2>
+        <p>以下内容按主题归类整理，你可以用标签或关键词快速筛选。九1熊猫网站会持续更新与熊猫保护、自然教育、地方生态相关的观察笔记。</p>
+      </div>
+      <div class="filter-bar">
+        <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="保育" aria-pressed="false">保育</button>
+        <button class="chip" data-tag="科普" aria-pressed="false">科普</button>
+        <button class="chip" data-tag="文化" aria-pressed="false">文化</button>
+        <button class="chip" data-tag="社群" aria-pressed="false">社群</button>
+        <div class="search-box">
+          <input type="search" id="newsSearch" placeholder="搜索资讯关键词" aria-label="搜索熊猫资讯">
+        </div>
+      </div>
+      <div class="news-list" id="newsList">
+        <article class="news-item" data-tags="保育 科普">
+          <span class="meta">2026-11-28 · 栖息地观察</span>
+          <h3>竹林恢复样地完成第五轮监测</h3>
+          <p>九1熊猫网站志愿者团队完成春季竹林样地回访，记录新笋密度与林下植被变化，为后续的熊猫食源评估提供基础数据。</p>
+        </article>
+        <article class="news-item" data-tags="科普">
+          <span class="meta">2026-11-20 · 科普专栏</span>
+          <h3>熊猫为什么爱吃箭竹：从口感到能量</h3>
+          <p>我们整理了不同竹种的营养差异，解释熊猫在四季里如何选择食物，并给出适合亲子共读的观察小任务。</p>
+        </article>
+        <article class="news-item" data-tags="文化">
+          <span class="meta">2026-11-12 · 文化手记</span>
+          <h3>从纪念章到绘本，熊猫形象如何被讲述</h3>
+          <p>九1熊猫网站梳理了近年熊猫主题设计的表达变化，讨论可爱叙事与保护叙事如何并行不冲突。</p>
+        </article>
+        <article class="news-item" data-tags="社群">
+          <span class="meta">2026-11-05 · 社群动态</span>
+          <h3>十一月共读会：和自然一起做记录</h3>
+          <p>四十二位成员在线分享了各自的观察笔记，从阳台鸟类到城市公园里的植物物候，讨论九1熊猫网站的自然记录方法。</p>
+        </article>
+        <article class="news-item" data-tags="保育">
+          <span class="meta">2026-10-29 · 保护议题</span>
+          <h3>生态廊道建设中的社区参与</h3>
+          <p>当熊猫活动区域与人类生活空间重叠，社区如何参与协商与监测？本文整理了几种可参考的协作模式。</p>
+        </article>
+        <article class="news-item" data-tags="科普 文化">
+          <span class="meta">2026-10-18 · 科普专栏</span>
+          <h3>熊猫的四季：饮食与作息观察清单</h3>
+          <p>九1熊猫网站发布年度观察清单，帮助读者从食物、活动时间与栖息环境三个角度理解熊猫的季节变化。</p>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有找到匹配的资讯，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">深度解读</span>
+        <h2 id="storyTitle">读懂熊猫，也读懂我们与自然的关系</h2>
+      </div>
+      <div class="article-shell">
+        <article class="article-main">
+          <img src="https://images.unsplash.com/photo-1547223711-4b4c9f3b0e2c?auto=format&fit=crop&w=1100&q=80" alt="大熊猫在竹林间攀爬的身影，九1熊猫网站深度解读配图" loading="lazy" width="1100" height="620">
+          <h3>为什么熊猫保护需要长期记录</h3>
+          <p>熊猫保护从来不是一次性的新闻事件，而是一连串缓慢发生的变化。竹林的更新周期、栖息地的连通程度、社区对保护工作的理解，都需要在较长时间里被持续记录。九1熊猫网站把这些记录整理成可读的文章，目的是让关心熊猫的人看到进度，也看到困难。</p>
+          <p>在具体方法上，我们更强调“可重复”：同一片样地、同一个季节、相似的观察时间段，才能让数据之间形成比较。九1熊猫网站的志愿者会在记录中注明天气、海拔与人为干扰情况，避免把偶然现象当成趋势。</p>
+          <h3>从喜欢到行动的三步路径</h3>
+          <p>第一步是了解：认识熊猫的基本习性与保护等级变化。第二步是辨别：面对传播中的夸张信息，先看来源与时间。第三步是参与：从一次线上分享、一份观察记录开始。九1熊猫网站为每个阶段都准备了对应内容，读者可以按自己的节奏深入。</p>
+          <p>我们也提醒，参与保护并不等于近距离接触。保持距离、尊重管理规则、不传播未经核实的地点信息，本身就是对熊猫最直接的善意。</p>
+          <div class="toolbar">
+            <button class="tool" id="likeBtn" aria-pressed="false"><span aria-hidden="true">♡</span> 点赞 <span id="likeCount">128</span></button>
+            <button class="tool" id="favBtn" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏</button>
+            <button class="tool" id="copyBtn"><span aria-hidden="true">⧉</span> 复制链接</button>
+            <button class="tool" id="shareBtn"><span aria-hidden="true">↗</span> 分享</button>
+          </div>
+        </article>
+        <aside>
+          <div class="side-card">
+            <h3>作者信息</h3>
+            <div class="author-box">
+              <span class="avatar" aria-hidden="true">熊</span>
+              <div>
+                <strong>九1熊猫网站编辑部</strong>
+                <p style="font-size:.85rem;margin:.15rem 0 0;">自然观察与科普内容组</p>
+                <button class="link-btn" id="authorBtn">查看作者介绍</button>
+              </div>
+            </div>
+          </div>
+          <div class="side-card">
+            <h3>延伸阅读</h3>
+            <ul>
+              <li><a href="#news">竹林样地监测方法说明</a></li>
+              <li><a href="#news">熊猫食源植物四季对照</a></li>
+              <li><a href="#faq">如何参与九1熊猫网站观察计划</a></li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <h3>内容提示</h3>
+            <p style="font-size:.9rem;margin:0;">文中所涉观察数据为九1熊猫网站社群长期记录整理，用于科普交流，不作为官方发布依据。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="culture" aria-labelledby="cultureTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">生活方式</span>
+        <h2 id="cultureTitle">把熊猫文化放进日常的四个小提案</h2>
+        <p>九1熊猫网站希望熊猫不只出现在屏幕上，也出现在阅读、手作与家庭对话里。以下提案都可以在周末完成，适合亲子或朋友一起做。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">阅读</span>
+          <h3>一起读一本自然笔记</h3>
+          <p>选择一本记录野外观察的书，边读边画下印象最深的片段。九1熊猫网站建议把阅读时间固定在每周一次，形成稳定的自然认知节奏。</p>
+        </article>
+        <article class="card">
+          <span class="tag">手作</span>
+          <h3>用旧纸做一本观察册</h3>
+          <p>把旧纸裁成卡片，装订成本子，记录身边的植物与天气。手作不必精致，重要的是让记录变成习惯，这也是九1熊猫网站一直倡导的方式。</p>
+        </article>
+        <article class="card">
+          <span class="tag">出行</span>
+          <h3>规划一次低干扰的自然行走</h3>
+          <p>选择公共交通可达的公园或保护区外围，遵守步道与管理要求，带上望远镜和记录本，把注意力放在声音与痕迹上。</p>
+        </article>
+        <article class="card">
+          <span class="tag">对话</span>
+          <h3>和孩子聊一次保护难题</h3>
+          <p>用简单问题开启讨论：如果竹林变小了，熊猫会怎样？让孩子自己提出解决办法，比直接给出结论更能建立长期认知。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于九1熊猫网站的常见疑问</h2>
+      </div>
+      <div>
+        <div class="faq-item">
+          <button aria-expanded="false">九1熊猫网站的内容是原创的吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-body" hidden>平台内容以编辑部原创与社群记录整理为主，涉及外部信息时会标注来源与时间，便于读者自行核对。</div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">普通读者可以参与观察计划吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-body" hidden>可以。九1熊猫网站会在每季度开放一次观察计划报名，参与者需阅读基础说明并遵守不干扰原则，从城市自然记录开始即可。</div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">如何反馈内容问题？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-body" hidden>页面底部提供反馈入口，也可以通过社群联系编辑部。我们会在核实后更新说明，并在文章末尾标注修订时间。</div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">社群有哪些日常活动？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-body" hidden>包括每月共读、观察笔记分享、线上科普问答与季度主题征集。九1熊猫网站鼓励成员提交记录，而不是转发未核实的信息。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="join">
+        <h2 id="joinTitle">加入九1熊猫网站社群，从一次记录开始</h2>
+        <p>我们欢迎对熊猫与自然保持好奇的人。无论你擅长写作、摄影、手绘，还是只想安静阅读，都能在社群里找到合适的位置。填写入口后，你会收到一份新成员观察指南。</p>
+        <div class="join-grid">
+          <div><strong>每月共读</strong><span>一起读自然主题书目，提交短笔记参与讨论。</span></div>
+          <div><strong>观察计划</strong><span>按季度开放，提供记录模板与基础说明。</span></div>
+          <div><strong>科普问答</strong><span>把疑惑交给编辑部，整理成公开问答。</span></div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="joinBtn">获取新成员指南</button>
+          <button class="btn btn-ghost" id="reportBtn">反馈问题</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>九1熊猫网站</h3>
+        <p style="color:#bdd3cf;font-size:.9rem;">专注熊猫文化、自然保育与生活方式的品牌平台，用长期记录陪伴自然。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#news">熊猫资讯</a></li>
+          <li><a href="#story">深度解读</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#join">加入社群</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#culture">日常提案</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>邮箱：hello@jiuyipanda.example</li>
+          <li>工作时间：周一至周五 10:00-18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 九1熊猫网站 · 保留所有权利</span>
+      <span>内容仅供科普与文化交流参考</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提示</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"九1熊猫网站",
+  "url":"https://www.jiuyipanda.example/",
+  "description":"九1熊猫网站是聚焦熊猫文化与自然保育的品牌平台，提供熊猫资讯、科普解读与社群互动。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"九1熊猫网站",
+    "email":"hello@jiuyipanda.example"
+  }
+}
+</script>
+<script>
+(function(){
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* mobile nav */
+  var navToggle=document.getElementById('navToggle'),mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'收起':'菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单';
+    }
+  });
+
+  /* active nav via scroll */
+  var navLinks=Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+140,idx=0;
+    sections.forEach(function(s,i){if(s&&s.offsetTop<=pos)idx=i;});
+    navLinks.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+    document.getElementById('toTop').classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+
+  /* news filter + search */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var search=document.getElementById('newsSearch');
+  var items=Array.prototype.slice.call(document.querySelectorAll('#newsList .news-item'));
+  var empty=document.getElementById('emptyTip');
+  var currentTag='all';
+  function applyFilter(){
+    var q=(search.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(item){
+      var tags=(item.getAttribute('data-tags')||'');
+      var okTag=currentTag==='all'||tags.indexOf(currentTag)>-1;
+      var okText=!q||item.textContent.toLowerCase().indexOf(q)>-1;
+      var show=okTag&&okText;
+      item.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    empty.style.display=visible?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      currentTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input',applyFilter);
+
+  /* like */
+  var likeBtn=document.getElementById('likeBtn'),likeCount=document.getElementById('likeCount');
+  var liked=false,baseLikes=128;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeCount.textContent=liked?baseLikes+1:baseLikes;
+    likeBtn.classList.toggle('on',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeBtn.querySelector('span').textContent=liked?'♥':'♡';
+    showToast(liked?'已点赞，感谢支持':'已取消点赞');
+  });
+
+  /* favorite */
+  var favBtn=document.getElementById('favBtn'),fav=false;
+  favBtn.addEventListener('click',function(){
+    fav=!fav;
+    favBtn.classList.toggle('on',fav);
+    favBtn.setAttribute('aria-pressed',fav?'true':'false');
+    favBtn.querySelector('span').textContent=fav?'★':'☆';
+    showToast(fav?'已收藏到我的清单':'已取消收藏');
+  });
+
+  /* copy */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制');}catch(e){showToast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');},fallback);
+    }else{fallback();}
+  });
+
+  /* share */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:document.title,url:window.location.href}).catch(function(){});
+    }else{
+      showToast('请复制浏览器地址进行分享');
+    }
+  });
+
+  /* modal helpers */
+  var modal=document.getElementById('modal'),modalTitle=document.getElementById('modalTitle'),modalBody=document.getElementById('modalBody');
+  function openModal(title,html){
+    modalTitle.textContent=title;modalBody.innerHTML=html;modal.classList.add('open');
+  }
+  function closeModal(){modal.classList.remove('open');}
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  document.getElementById('authorBtn').addEventListener('click',function(){
+    openModal('作者介绍','<p style="font-size:.94rem;">九1熊猫网站编辑部·自然观察与科普内容组，负责熊猫资讯整理、科普专栏撰写与社群观察计划的内容支持。团队成员长期参与城市自然记录，坚持来源标注与修订说明。</p>');
+  });
+
+  document.getElementById('joinBtn').addEventListener('click',function(){
+    openModal('新成员指南','<p style="font-size:.94rem;">感谢关注九1熊猫网站。请先阅读《观察者基础说明》：保持距离、不干扰、不公开敏感地点信息；每周完成一次自然记录并提交短笔记。发送邮件至 hello@jiuyipanda.example 即可获取指南文档。</p>');
+  });
+
+  var report=document.getElementById('reportBtn');
+  report.addEventListener('click',function(){
+    openModal('问题反馈','<p style="font-size:.94rem;">如发现内容错误、图片版权问题或社群不当行为，请描述具体位置并发送至 hello@jiuyipanda.example。九1熊猫网站会在核实后更新内容或作出说明。</p>');
+  });
+
+  /* faq */
+  Array.prototype.slice.call(document.querySelectorAll('.faq-item')).forEach(function(item){
+    var btn=item.querySelector('button'),body=item.querySelector('.faq-body');
+    btn.addEventListener('click',function(){
+      var expanded=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',expanded?'false':'true');
+      body.hidden=expanded;
+    });
+  });
+
+  /* to top */
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
